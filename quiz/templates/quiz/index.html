@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뉴스 상식 퀴즈</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'quiz/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>뉴스 상식 퀴즈</h1>
+            <p>언론사별 최신 뉴스를 바탕으로 한 상식 퀴즈를 풀어보세요!</p>
+        </header>
+
+        <div id="setup-screen" class="screen active">
+            <div class="setup-container">
+                <h2>퀴즈 설정</h2>
+                
+                <div class="form-group">
+                    <label>언론사 선택</label>
+                    <div class="checkbox-group" id="sources-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="전체" checked>
+                            <span>전체</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="조선일보">
+                            <span>조선일보</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="동아일보">
+                            <span>동아일보</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="중앙일보">
+                            <span>중앙일보</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="한국일보">
+                            <span>한국일보</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="경향신문">
+                            <span>경향신문</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="한겨레신문">
+                            <span>한겨레신문</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>기간 선택</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="period" value="7" checked>
+                            <span>최근 1주일</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="period" value="30">
+                            <span>최근 1달</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="period" value="90">
+                            <span>최근 3달</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="start-quiz" class="btn btn-primary">퀴즈 시작</button>
+            </div>
+        </div>
+
+        <div id="loading-screen" class="screen">
+            <div class="loading-container">
+                <div class="spinner"></div>
+                <p>퀴즈를 생성중입니다...</p>
+                <p class="loading-tip">최신 뉴스를 분석하고 있습니다.</p>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="quiz-info">
+                    <span id="question-number">문제 1/10</span>
+                    <span id="score">점수: 0</span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h3 id="question-text"></h3>
+                <div class="options-container" id="options-container"></div>
+                <div id="explanation-container" style="display: none;"></div>
+                <div class="button-container">
+                    <button id="check-btn" class="btn btn-primary" style="display: none;">정답 확인</button>
+                    <button id="next-btn" class="btn btn-secondary" style="display: none;">다음 문제</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <div class="result-container">
+                <h2>퀴즈 결과</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="final-score">0</span>
+                        <span class="score-total">/100</span>
+                    </div>
+                </div>
+                <p id="result-message"></p>
+                <div id="answer-review"></div>
+                <button id="restart-btn" class="btn btn-primary">다시 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'quiz/js/app.js' %}?v=2"></script>
+</body>
+</html>
